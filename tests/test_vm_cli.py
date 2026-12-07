@@ -8,7 +8,7 @@ import unittest
 
 from uvm.asm_cli import main as asm_main
 from uvm.vm_cli import EXIT_FAILURE, EXIT_OK, EXIT_USAGE, main
-from tests.helpers import EXAMPLES
+from helpers import EXAMPLES
 
 
 def call(main_function, *argv):

@@ -2,7 +2,7 @@
 import unittest
 
 from uvm.alu import bit_reverse
-from tests.helpers import run_example, run_source, words
+from helpers import run_example, run_source, words
 
 SOURCES = (1, 15, 0x12345, 0x1FFFFFF, 0, 0xAAAAAA)
 

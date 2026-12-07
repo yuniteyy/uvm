@@ -5,7 +5,7 @@ from uvm.assembler import assemble
 from uvm.errors import DecodeError, ExecutionError
 from uvm.isa import encode_program
 from uvm.machine import Machine
-from tests.helpers import machine_for, run_source, words
+from helpers import machine_for, run_source, words
 
 
 class MemoryTests(unittest.TestCase):

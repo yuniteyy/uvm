@@ -1,8 +1,8 @@
 """Tests of the final task: bitreverse over a vector of 10 elements."""
 import unittest
 
-from tests.helpers import run_example, words
-from tests.test_alu import reference
+from helpers import run_example, words
+from test_alu import reference
 
 VECTOR_BASE = 0x1000
 VECTOR_LENGTH = 10
