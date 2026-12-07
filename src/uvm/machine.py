@@ -4,6 +4,7 @@ The memory is a single array of bytes that holds both the program and
 the data. The program is loaded at the address 0. A memory word is
 ``WORD_BYTES`` bytes long and is stored in the little-endian order.
 """
+from uvm.alu import bit_reverse
 from uvm.errors import ExecutionError
 from uvm.isa import BYTE_ORDER, REGISTER_COUNT, decode
 
@@ -30,6 +31,7 @@ class Machine:
             "LOAD": self.execute_load,
             "READ": self.execute_read,
             "WRITE": self.execute_write,
+            "BITREVERSE": self.execute_bitreverse,
         }
 
     def check_address(self, address):
@@ -63,6 +65,11 @@ class Machine:
         """WRITE: memory[R[D] + C] = R[B]."""
         address = self.registers[operands["D"]] + operands["C"]
         self.write_word(address, self.registers[operands["B"]])
+
+    def execute_bitreverse(self, operands):
+        """BITREVERSE: R[B] = bitreverse(memory[R[C]])."""
+        word = self.read_word(self.registers[operands["C"]])
+        self.registers[operands["B"]] = bit_reverse(word)
 
     def step(self):
         """Read, decode and execute the instruction at the counter."""

@@ -1,0 +1,36 @@
+; Проверка команды BITREVERSE на шести значениях.
+; Исходные слова: 0x1000.., результаты bitreverse: 0x2000..
+LOAD R7, 0x1000        ; R7 - база исходных значений
+LOAD R6, 0x2000        ; R6 - база результатов
+
+LOAD R1, 1
+WRITE [R7 + 0], R1
+LOAD R1, 15
+WRITE [R7 + 4], R1
+LOAD R1, 74565
+WRITE [R7 + 8], R1
+LOAD R1, 33554431
+WRITE [R7 + 12], R1
+LOAD R1, 0
+WRITE [R7 + 16], R1
+LOAD R1, 11184810
+WRITE [R7 + 20], R1
+
+LOAD R1, 4096
+BITREVERSE R2, [R1]
+WRITE [R6 + 0], R2
+LOAD R1, 4100
+BITREVERSE R2, [R1]
+WRITE [R6 + 4], R2
+LOAD R1, 4104
+BITREVERSE R2, [R1]
+WRITE [R6 + 8], R2
+LOAD R1, 4108
+BITREVERSE R2, [R1]
+WRITE [R6 + 12], R2
+LOAD R1, 4112
+BITREVERSE R2, [R1]
+WRITE [R6 + 16], R2
+LOAD R1, 4116
+BITREVERSE R2, [R1]
+WRITE [R6 + 20], R2
