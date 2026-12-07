@@ -24,3 +24,7 @@ class AsmError(UvmError):
 
 class DecodeError(UvmError):
     """Machine code cannot be translated back into an instruction."""
+
+
+class ExecutionError(UvmError):
+    """The program cannot be executed."""

@@ -1,9 +1,9 @@
 """Entry point: ``python -m uvm asm|vm ...``."""
 import sys
 
-from uvm import asm_cli
+from uvm import asm_cli, vm_cli
 
-COMMANDS = {"asm": asm_cli.main}
+COMMANDS = {"asm": asm_cli.main, "vm": vm_cli.main}
 EXIT_USAGE = 2
 
 
