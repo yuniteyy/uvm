@@ -20,3 +20,7 @@ class AsmError(UvmError):
         """Remember the source line number and format the message."""
         super().__init__(f"строка {line}: {message}")
         self.line = line
+
+
+class DecodeError(UvmError):
+    """Machine code cannot be translated back into an instruction."""

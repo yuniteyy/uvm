@@ -11,8 +11,8 @@ try() {
     echo "код возврата: $?"
 }
 
-echo "=== Тесты спецификации: ожидаются поля из задания"
-try --source examples/spec_tests.asm --output out/spec.bin --test
+echo "=== Тесты спецификации: поля (--show-fields)"
+try --source examples/spec_tests.asm --output out/spec.bin --show-fields
 
 echo "=== Ошибки параметров"
 try --source no_such.asm --output out/spec.bin

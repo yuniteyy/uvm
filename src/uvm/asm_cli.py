@@ -5,7 +5,8 @@ import sys
 
 from uvm.assembler import assemble
 from uvm.errors import ConfigError, UvmError
-from uvm.formatting import format_fields
+from uvm.formatting import format_bytes, format_fields
+from uvm.isa import encode, encode_program
 
 EXIT_OK = 0
 EXIT_FAILURE = 1
@@ -25,7 +26,10 @@ def build_parser():
         help="путь к двоичному файлу-результату")
     parser.add_argument(
         "--test", action="store_true",
-        help="режим тестирования: вывести результат ассемблирования")
+        help="режим тестирования: вывести байты каждой команды")
+    parser.add_argument(
+        "--show-fields", action="store_true",
+        help="вывести внутреннее представление: поля и их значения")
     return parser
 
 
@@ -60,9 +64,16 @@ def run(args):
     """Assemble the source file according to the parameters."""
     with open(args.source, encoding=ENCODING) as stream:
         program = assemble(stream.read())
-    if args.test:
+    if args.show_fields:
         for instruction in program:
             print(format_fields(instruction))
+    if args.test:
+        for instruction in program:
+            print(format_bytes(encode(instruction)))
+    data = encode_program(program)
+    with open(args.output, "wb") as stream:
+        stream.write(data)
+    print(f"Размер двоичного файла: {len(data)} байт")
 
 
 def main(argv=None):

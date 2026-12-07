@@ -29,14 +29,34 @@ class CliTests(unittest.TestCase):
         self.addCleanup(self.folder.cleanup)
         self.output = os.path.join(self.folder.name, "result.bin")
 
-    def test_test_mode_prints_fields(self):
-        """The testing mode prints fields of every instruction."""
+    def test_test_mode_prints_bytes(self):
+        """The testing mode prints bytes of every instruction."""
         code, out, _ = call(
             "--source", SPEC_ASM, "--output", self.output, "--test")
         self.assertEqual(code, EXIT_OK)
         self.assertEqual(out.splitlines(), [
+            "0x34, 0x8C, 0x01, 0x00", "0x6B, 0x2A, 0x00, 0x40, 0x00",
+            "0x9E, 0x63, 0x81, 0x01", "0x50, 0x00",
+            "Размер двоичного файла: 15 байт"])
+
+    def test_show_fields(self):
+        """The fields of every instruction can be printed."""
+        code, out, _ = call(
+            "--source", SPEC_ASM, "--output", self.output, "--show-fields")
+        self.assertEqual(code, EXIT_OK)
+        self.assertEqual(out.splitlines()[:4], [
             "A=4, B=3, C=792", "A=11, B=678, C=1",
             "A=14, B=1, C=711, D=6", "A=0, B=5, C=0"])
+
+    def test_binary_file_and_size(self):
+        """The binary file is written and its size is printed."""
+        code, out, _ = call("--source", SPEC_ASM, "--output", self.output)
+        self.assertEqual(code, EXIT_OK)
+        self.assertEqual(out.strip(), "Размер двоичного файла: 15 байт")
+        with open(self.output, "rb") as stream:
+            data = stream.read()
+        self.assertEqual(data, bytes.fromhex(
+            "348C0100" "6B2A004000" "9E638101" "5000"))
 
     def test_missing_source(self):
         """A missing source file is a usage error."""
