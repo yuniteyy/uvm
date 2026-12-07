@@ -1,0 +1,58 @@
+; Вектор 3: разные битовые шаблоны, включая 0 и максимум 25 бит.
+; Поэлементно bitreverse над вектором из 10 слов по адресу 0x1000.
+; Результат записывается в исходный вектор.
+LOAD R7, 0x1000        ; R7 - база вектора
+
+; Заполнение вектора
+LOAD R1, 0
+WRITE [R7 + 0], R1
+LOAD R1, 33554431
+WRITE [R7 + 4], R1
+LOAD R1, 11184810
+WRITE [R7 + 8], R1
+LOAD R1, 5592405
+WRITE [R7 + 12], R1
+LOAD R1, 16711935
+WRITE [R7 + 16], R1
+LOAD R1, 1193046
+WRITE [R7 + 20], R1
+LOAD R1, 1
+WRITE [R7 + 24], R1
+LOAD R1, 986895
+WRITE [R7 + 28], R1
+LOAD R1, 16777216
+WRITE [R7 + 32], R1
+LOAD R1, 8388607
+WRITE [R7 + 36], R1
+
+; Для каждого элемента: R1 = адрес, R2 = bitreverse, запись обратно
+LOAD R1, 4096
+BITREVERSE R2, [R1]
+WRITE [R1], R2
+LOAD R1, 4100
+BITREVERSE R2, [R1]
+WRITE [R1], R2
+LOAD R1, 4104
+BITREVERSE R2, [R1]
+WRITE [R1], R2
+LOAD R1, 4108
+BITREVERSE R2, [R1]
+WRITE [R1], R2
+LOAD R1, 4112
+BITREVERSE R2, [R1]
+WRITE [R1], R2
+LOAD R1, 4116
+BITREVERSE R2, [R1]
+WRITE [R1], R2
+LOAD R1, 4120
+BITREVERSE R2, [R1]
+WRITE [R1], R2
+LOAD R1, 4124
+BITREVERSE R2, [R1]
+WRITE [R1], R2
+LOAD R1, 4128
+BITREVERSE R2, [R1]
+WRITE [R1], R2
+LOAD R1, 4132
+BITREVERSE R2, [R1]
+WRITE [R1], R2
