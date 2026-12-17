@@ -5,7 +5,7 @@ cd /d "%ROOT%"
 if not exist out mkdir out
 
 echo === Тесты спецификации: ожидаются поля из задания
-call run.bat asm --source examples\spec_tests.asm --output out\spec.bin --test
+call run.bat asm --source examples\spec_tests.asm --output out\spec.bin --show-fields
 
 echo === Ошибки параметров
 call run.bat asm --source no_such.asm --output out\spec.bin
